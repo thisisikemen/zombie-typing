@@ -194,3 +194,20 @@ it('VSも同じ難易度色、未知の難易度で前の色を残さない',asy
  ui.showResult(result({diffId:'unknown'}));await flush();
  expect(document.getElementById('result-difficulty')!.style.color).toBe('');
 });
+
+it('金魚びよりの案内は日本語版の結果アクションの後だけに置く', () => {
+  const link = document.querySelector<HTMLAnchorElement>('a.result-other-game')!;
+  const screen = document.getElementById('screen-result')!;
+  expect(link.closest('.screen')).toBe(screen);
+  expect(link.previousElementSibling?.id).toBe('btn-share');
+  expect(link.href).toBe('https://kingyobiyori.com/ja/');
+  expect(link.target).toBe('_blank');
+  expect(link.relList.contains('noopener')).toBe(true);
+  ui.show('title');
+  expect(screen.classList.contains('hidden')).toBe(true);
+  ui.show('none');
+  expect(screen.classList.contains('hidden')).toBe(true);
+  ui.showResult(result({ ranked: false }));
+  expect(screen.classList.contains('hidden')).toBe(false);
+  expect(backend.submit).not.toHaveBeenCalled();
+});
