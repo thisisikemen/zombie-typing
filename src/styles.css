@@ -1236,6 +1236,30 @@ body:has(#screen-title.hidden, dialog[open], .modal:not(.hidden)) .analytics-not
 .result-panel .plate-btn { min-width: 0; font-size: 12px; padding: 10px 14px; letter-spacing: .05em; text-indent: .05em; }
 .result-panel .result-buttons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .result-panel #btn-share { padding: 7px 16px; }
+/* A quiet second game, below the main result actions. */
+.result-other-game {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 5px 9px;
+  color: #dad2c0;
+  background: #211c18;
+  border: 1px solid #56493d;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.result-other-game > svg { flex: 0 0 auto; }
+.result-other-game strong { display: block; color: #f1e7d5; }
+.result-other-game-arrow { margin-left: 3px; }
+.result-other-game:hover { border-color: #c17863; background: #30231c; }
+.result-other-game:focus-visible { outline: 2px solid #f1b182; outline-offset: 2px; }
+
 @media (max-width: 420px) {
   #screen-result { padding: 8px; }
   .result-panel { padding: 12px; max-height: calc(100dvh - 16px); gap: 7px; }
